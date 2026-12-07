@@ -54,6 +54,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
   # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
 
+  # on supprime les builds plus vieux de 3 jours
+  nix.gc.options = "--delete-older-than 3d";
   # Version de la PREMIÈRE installation du T470 : ne pas changer.
   system.stateVersion = "26.05";
 }
