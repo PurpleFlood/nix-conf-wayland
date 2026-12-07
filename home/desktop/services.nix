@@ -2,8 +2,8 @@
 # fond d'écran, presse-papiers, affichage volume/luminosité, lumière bleue,
 # fenêtres d'authentification, montage automatique des clés USB.
 #
-# Avec Noctalia (rice.shell = "noctalia"), fond d'écran, jauge et lumière bleue
-# sont gérés par Noctalia : awww, swayosd et wlsunset sont coupés.
+# Avec Noctalia ou DMS (rice.shell != "classic"), fond d'écran, jauge et lumière
+# bleue sont gérés par le shell : awww, swayosd et wlsunset sont coupés.
 { osConfig, ... }:
 
 let

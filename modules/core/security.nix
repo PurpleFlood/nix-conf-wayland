@@ -158,8 +158,8 @@ in
     # (complète la config de base dans system.nix)
     services.openssh.settings = {
       # Authentification par clé uniquement (pas de mot de passe en SSH)
-      #PasswordAuthentication = false;
-      #KbdInteractiveAuthentication = false;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
       # Pas de tunnels X11 (surface d'attaque)
       X11Forwarding = false;
       # Limiter les tentatives de login
@@ -173,7 +173,7 @@ in
 
     # ─── Divers ──────────────────────────────────────────────────────────
     # Pas de core dumps (fuites de mémoire sensible)
-    systemd.coredump.settings.Coredump.Storage = "none";
+    systemd.coredump.extraConfig = "Storage=none";
     security.pam.loginLimits = [
       {
         domain = "*";

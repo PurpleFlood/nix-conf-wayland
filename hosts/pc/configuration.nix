@@ -16,8 +16,7 @@ in
   # ─── Modules et réglages du rice ───────────────────────────────────────
   rice = {
     terminal = "ghostty";
-    # noctalia.enable = true; # entrée « noctalia » en plus au démarrage
-    shell = "noctalia"; # rice par défaut (« classic » pour revenir à waybar, anyrun…)
+    shell = "dms"; # Dux Modular Shell (remplace Noctalia)
     greeterDisabledOutputs = [
       "DP-1"
       "HDMI-A-2"

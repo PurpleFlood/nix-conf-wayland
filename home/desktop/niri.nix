@@ -3,10 +3,13 @@
 # Couleurs de la bordure des fenêtres : suivent le fond d'écran (matugen, voir
 # theming.nix), via un fichier inclus à la fin de la config (colors.kdl).
 #
-# Logique des raccourcis : Mod = touche Super (Windows).
+# Raccourcis : Mod = touche Super (Windows).
 #   Mod + flèches / h j k l       se déplacer
 #   Mod + Ctrl + flèches          déplacer la fenêtre
 #   Mod + 1 à 5                   aller au bureau 1 à 5 (& é " ' ( en AZERTY)
+#
+# Les commandes qui varient selon le shell (classic, noctalia, dms) sont
+# regroupées dans le mapping sémantique `sc` (shell commands).
 {
   config,
   osConfig,
@@ -20,17 +23,71 @@ let
   keyboard = osConfig.rice.keyboard;
   ghostty = osConfig.rice.terminal == "ghostty";
 
-  # Rice choisi (option rice.shell) : les raccourcis appellent anyrun, waybar,
-  # gtklock… ou Noctalia. Commande Noctalia : noctalia "launcher" "toggle".
-  classic = osConfig.rice.shell == "classic";
-  noctalia = args: [
-    "noctalia-shell"
-    "ipc"
-    "call"
-  ]
-  ++ args;
-  # Raccourci qui change selon le rice : choix classic / noctalia.
-  pick = forClassic: forNoctalia: if classic then forClassic else forNoctalia;
+  # Rice choisi (option rice.shell) : les raccourcis appellent les commandes du
+  # shell (classic = outils séparés, noctalia = Noctalia IPC, dms = DMS IPC).
+  shell = osConfig.rice.shell;
+  classic = shell == "classic";
+
+  noctalia = args: [ "noctalia-shell" "ipc" "call" ] ++ args;
+  dms = args: [ "dms" "ipc" "call" ] ++ args;
+
+  # Commandes sémantiques : chaque raccourci appelle sc.<action> sans savoir
+  # quel shell est actif. Ajouter un 4e shell = une ligne par action.
+  sc = {
+    launcher =
+      if classic then "anyrun"
+      else if shell == "dms" then dms [ "spotlight" "toggle" ]
+      else noctalia [ "launcher" "toggle" ];
+    clipboard =
+      if classic then "clipboard-menu"
+      else if shell == "dms" then dms [ "clipboard" "toggle" ]
+      else noctalia [ "launcher" "clipboard" ];
+    sessionMenu =
+      if classic then "power-menu"
+      else if shell == "dms" then dms [ "powermenu" "toggle" ]
+      else noctalia [ "sessionMenu" "toggle" ];
+    lock =
+      if classic then "gtklock"
+      else if shell == "dms" then dms [ "lock" "lock" ]
+      else noctalia [ "lockScreen" "lock" ];
+    barToggle =
+      if classic then [ "systemctl" "--user" "kill" "--signal=SIGUSR1" "waybar.service" ]
+      else if shell == "dms" then dms [ "bar" "toggle" ]
+      else noctalia [ "bar" "toggle" ];
+    wallpaper =
+      if classic then [ "wallpaper" ]
+      else if shell == "dms" then dms [ "dash" "toggle" "wallpaper" ]
+      else noctalia [ "wallpaper" "toggle" ];
+    volUp =
+      if classic then [ "swayosd-client" "--output-volume" "raise" ]
+      else if shell == "dms" then dms [ "audio" "increment" "3" ]
+      else noctalia [ "volume" "increase" ];
+    volDown =
+      if classic then [ "swayosd-client" "--output-volume" "lower" ]
+      else if shell == "dms" then dms [ "audio" "decrement" "3" ]
+      else noctalia [ "volume" "decrease" ];
+    volMute =
+      if classic then [ "swayosd-client" "--output-volume" "mute-toggle" ]
+      else if shell == "dms" then dms [ "audio" "mute" ]
+      else noctalia [ "volume" "muteOutput" ];
+    micMute =
+      if classic then [ "swayosd-client" "--input-volume" "mute-toggle" ]
+      else if shell == "dms" then dms [ "mic" "mute" ]
+      else noctalia [ "volume" "muteInput" ];
+    brightUp =
+      if classic then [ "swayosd-client" "--brightness" "raise" ]
+      else if shell == "dms" then dms [ "brightness" "increment" "5" "" ]
+      else noctalia [ "brightness" "increase" ];
+    brightDown =
+      if classic then [ "swayosd-client" "--brightness" "lower" ]
+      else if shell == "dms" then dms [ "brightness" "decrement" "5" "" ]
+      else noctalia [ "brightness" "decrease" ];
+    # DMS seulement
+    controlCenter = dms [ "control-center" "toggle" ];
+    settings = dms [ "settings" "focusOrToggle" ];
+    notifications = dms [ "notifications" "toggle" ];
+    processList = dms [ "processlist" "focusOrToggle" ];
+  };
 
   # Touches de la rangée des chiffres pour les bureaux 1 à 5.
   workspaceKeys =
@@ -123,7 +180,7 @@ in
     screenshot-path = "~/Images/Captures/%Y-%m-%d_%H-%M-%S.png";
 
     # Classique : fond d'écran et couleurs remis au démarrage (démon awww lancé par systemd).
-    # Noctalia : lancé par son service systemd (home/desktop/shell-noctalia.nix).
+    # Noctalia / DMS : lancé par leur propre service systemd.
     spawn-at-startup =
       lib.optional classic { sh = "sleep 1 && wallpaper restore"; }
     # Ghostty reste chargé en arrière-plan : les fenêtres s'ouvrent instantanément.
@@ -148,46 +205,26 @@ in
           ]
         else
           [ "foot" ];
-      "Mod+D".action.spawn = pick "anyrun" (noctalia [
-        "launcher"
-        "toggle"
-      ]);
+      "Mod+D".action.spawn = sc.launcher;
       "Mod+E".action.spawn-sh = "${osConfig.rice.terminalExec} yazi";
       "Mod+Shift+E".action.spawn = "thunar";
-      "Mod+V".action.spawn = pick "clipboard-menu" (noctalia [
-        "launcher"
-        "clipboard"
-      ]); # historique du presse-papiers
-      "Mod+Shift+Escape".action.spawn = pick "power-menu" (noctalia [
-        "sessionMenu"
-        "toggle"
-      ]); # éteindre, redémarrer, se déconnecter
-      "Mod+Alt+L".action.spawn = pick "gtklock" (noctalia [
-        "lockScreen"
-        "lock"
-      ]);
+      "Mod+V".action.spawn = sc.clipboard; # historique du presse-papiers
+      "Mod+Shift+Escape".action.spawn = sc.sessionMenu; # éteindre, redémarrer, se déconnecter
+      "Mod+Alt+L".action.spawn = sc.lock;
       "Mod+Shift+Slash".action.show-hotkey-overlay = [ ]; # aide des raccourcis
-      "Mod+B".action.spawn = pick [
-        "systemctl"
-        "--user"
-        "kill"
-        "--signal=SIGUSR1"
-        "waybar.service"
-      ] (noctalia [
-        "bar"
-        "toggle"
-      ]); # masquer / afficher la barre
+      "Mod+B".action.spawn = sc.barToggle; # masquer / afficher la barre
     }
-    # Noctalia seulement : panneau de contrôle et réglages.
-    // lib.optionalAttrs (!classic) {
-      "Mod+N".action.spawn = noctalia [
-        "controlCenter"
-        "toggle"
-      ];
-      "Mod+Shift+N".action.spawn = noctalia [
-        "settings"
-        "toggle"
-      ];
+    # Noctalia : panneau de contrôle et réglages.
+    // lib.optionalAttrs (shell == "noctalia") {
+      "Mod+N".action.spawn = noctalia [ "controlCenter" "toggle" ];
+      "Mod+Shift+N".action.spawn = noctalia [ "settings" "toggle" ];
+    }
+    # DMS : centre de contrôle, réglages, notifications, moniteur système.
+    // lib.optionalAttrs (shell == "dms") {
+      "Mod+N".action.spawn = sc.controlCenter;
+      "Mod+Shift+N".action.spawn = sc.settings;
+      "Mod+Ctrl+N".action.spawn = sc.notifications;
+      "Ctrl+Alt+Delete".action.spawn = sc.processList;
     }
     // {
 
@@ -233,73 +270,28 @@ in
       "Print".action.screenshot = [ ];
       "Mod+Print".action.screenshot-window = [ ];
       # Avec annotation : zone → satty → presse-papiers.
-      "Mod+Shift+W".action.spawn = pick [ "wallpaper" ] (noctalia [
-        "wallpaper"
-        "toggle"
-      ]); # choisir un fond d'écran (+ palette)
+      "Mod+Shift+W".action.spawn = sc.wallpaper; # choisir un fond d'écran (+ palette)
       "Mod+Shift+S".action.spawn-sh = ''grim -g "$(slurp)" - | satty --filename -'';
 
       # ── Son, luminosité, musique (affichage : swayosd ou Noctalia) ─
       "XF86AudioRaiseVolume" = {
         allow-when-locked = true;
-        action.spawn = pick [
-          "swayosd-client"
-          "--output-volume"
-          "raise"
-        ] (noctalia [
-          "volume"
-          "increase"
-        ]);
+        action.spawn = sc.volUp;
       };
       "XF86AudioLowerVolume" = {
         allow-when-locked = true;
-        action.spawn = pick [
-          "swayosd-client"
-          "--output-volume"
-          "lower"
-        ] (noctalia [
-          "volume"
-          "decrease"
-        ]);
+        action.spawn = sc.volDown;
       };
       "XF86AudioMute" = {
         allow-when-locked = true;
-        action.spawn = pick [
-          "swayosd-client"
-          "--output-volume"
-          "mute-toggle"
-        ] (noctalia [
-          "volume"
-          "muteOutput"
-        ]);
+        action.spawn = sc.volMute;
       };
       "XF86AudioMicMute" = {
         allow-when-locked = true;
-        action.spawn = pick [
-          "swayosd-client"
-          "--input-volume"
-          "mute-toggle"
-        ] (noctalia [
-          "volume"
-          "muteInput"
-        ]);
+        action.spawn = sc.micMute;
       };
-      "XF86MonBrightnessUp".action.spawn = pick [
-        "swayosd-client"
-        "--brightness"
-        "raise"
-      ] (noctalia [
-        "brightness"
-        "increase"
-      ]);
-      "XF86MonBrightnessDown".action.spawn = pick [
-        "swayosd-client"
-        "--brightness"
-        "lower"
-      ] (noctalia [
-        "brightness"
-        "decrease"
-      ]);
+      "XF86MonBrightnessUp".action.spawn = sc.brightUp;
+      "XF86MonBrightnessDown".action.spawn = sc.brightDown;
       "XF86AudioPlay".action.spawn = [
         "playerctl"
         "play-pause"

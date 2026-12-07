@@ -33,6 +33,13 @@
       inputs.nixpkgs-stable.follows = "nixpkgs";
     };
 
+    # Dux Modular Shell (DMS) : shell tout-en-un pour niri (barre, lanceur,
+    # notifications, verrouillage, thème dynamique…).
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Tes données personnelles (nom du compte admin, IP du homelab, certificat,
     # e-mail, favoris…), dans un dépôt PRIVÉ : seul toi peux le récupérer (clé SSH).
     # Si tu reprends cette config : remplace l'adresse par celle de ton propre
@@ -55,6 +62,7 @@
       home-manager,
       stylix,
       niri,
+      dms,
       zen-browser,
       private,
       ...
@@ -85,6 +93,7 @@
             hmInputs = {
               niri = niri.homeModules;
               zen-browser = zen-browser.homeModules;
+              dms = dms.homeModules;
             };
           };
           modules = [
@@ -92,6 +101,7 @@
             ./modules # socle + profils + modules optionnels
             { networking.hostName = nixpkgs.lib.mkDefault host; }
             stylix.nixosModules.stylix
+            dms.nixosModules.dank-material-shell
 
             home-manager.nixosModules.home-manager
             {
