@@ -173,7 +173,7 @@ in
 
     # ─── Divers ──────────────────────────────────────────────────────────
     # Pas de core dumps (fuites de mémoire sensible)
-    systemd.coredump.extraConfig = "Storage=none";
+    systemd.coredump.settings.Coredump.Storage = "none";
     security.pam.loginLimits = [
       {
         domain = "*";
