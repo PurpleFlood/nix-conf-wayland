@@ -49,7 +49,7 @@ in
       # ─── Fond d'écran ────────────────────────────────────────────────
       output = {
         "*" = {
-          bg = "${config.home.homeDirectory}/Pictures/Wallpapers/wallhaven_6opjyx.jpg fill";
+          bg = "#0b0e14 solid_color";
         };
       };
 
