@@ -47,7 +47,6 @@ in
       };
 
       # ─── Apparence ───────────────────────────────────────────────────
-      defaultBorder = "pixel 2";
       gaps = {
         inner = 8;
         outer = 4;
