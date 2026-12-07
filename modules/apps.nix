@@ -60,6 +60,7 @@ in
         # Médias
         vlc
         spotify
+        spotify-player
         ffmpeg
         yt-dlp
         newsboat
@@ -79,6 +80,8 @@ in
         # wallet
         feather
         electrum
+        # Compatibilité Windows (Wine en interface graphique)
+        bottles
       ];
     };
   };

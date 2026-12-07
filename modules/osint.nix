@@ -12,6 +12,10 @@
 # Combinaison typique :
 #   R400 : rice.osint.enable = true  (tout, c'est sa vocation)
 #   T470 : rice.osint.infra + data  (en complément du pentest)
+#
+# Paquets NON disponibles dans nixpkgs (installer manuellement) :
+#   pip install metagoofil spiderfoot
+#   go install github.com/sundowndev/phoneinfoga/v2/cmd/phoneinfoga@latest
 {
   config,
   lib,
@@ -77,14 +81,13 @@ in
         exifprobe         # analyse détaillée des métadonnées d'images
         mediainfo         # métadonnées de fichiers audio/vidéo
         pdf-parser        # analyse de la structure interne de PDF
-        pdfid             # détection de PDF suspects (JavaScript, actions)
-        metagoofil        # extraction de métadonnées depuis des documents publics
-        phoneinfoga       # OSINT sur les numéros de téléphone (origine, opérateur)
         yara              # détection par règles (signatures personnalisées)
         binwalk           # analyse de firmwares et fichiers embarqués
         stegseek          # détection de stéganographie (messages cachés dans les images)
         foremost          # récupération de fichiers par en-têtes (carving)
         hashdeep          # hashing récursif (vérification d'intégrité)
+        # metagoofil      # PAS dans nixpkgs — pip install metagoofil
+        # phoneinfoga     # PAS dans nixpkgs — go install github.com/sundowndev/phoneinfoga/v2/cmd/phoneinfoga@latest
       ];
     })
 
@@ -93,10 +96,10 @@ in
     (lib.mkIf (cfg.enable || cfg.frameworks) {
       environment.systemPackages = with pkgs; [
         maltego           # analyse de liens visuels (personnes, domaines, infra)
-        spiderfoot        # framework OSINT automatisé (200+ modules, interface web)
         recon-ng          # framework de reconnaissance (modules, API, base de données)
         bbot              # OSINT automation pour hackers (récursif, moderne)
-        theHarvester      # aussi utilisable comme framework (multiples sources)
+        theharvester      # aussi utilisable comme framework (multiples sources)
+        # spiderfoot      # PAS dans nixpkgs — pip install spiderfoot
       ];
     })
   ];
