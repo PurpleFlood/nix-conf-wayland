@@ -47,7 +47,15 @@ in
     # Le noyau hardened embarque les patchs KSPP, désactive kexec, restreint
     # dmesg, verrouille les modules noyau après le boot, etc.
     # Désactivé sur le PC fixe (NVIDIA a besoin du noyau standard).
-    boot.kernelPackages = lib.mkIf cfg.hardenedKernel (lib.mkDefault pkgs.linuxPackages_hardened);
+    boot.kernelParams = lib.mkIf cfg.hardenedKernel [
+      "mitigations=auto,nosmt"
+      "init_on_alloc=1"
+      "init_on_free=1"
+      "kexec_load_disabled=1"
+      "randomize_kstack_offset=on"
+      "debugfs=off"
+      "tsx=off"
+    ];
 
     # ─── Sysctl : restrictions supplémentaires ───────────────────────────
     boot.kernel.sysctl = {
