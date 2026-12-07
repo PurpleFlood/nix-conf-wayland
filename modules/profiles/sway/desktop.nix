@@ -58,7 +58,7 @@
 
     # ─── Gestion d'énergie : TLP ─────────────────────────────────────────
     services.tlp.enable = true;
-    services.power-profiles-daemon.enable = false; # conflit avec TLP
+    services.power-profiles-daemon.enable = lib.mkForce false; # conflit avec TLP
 
     # ─── Sécurité USB : USBGuard ─────────────────────────────────────────
     services.usbguard = {
@@ -66,7 +66,10 @@
       presentDevicePolicy = "apply-policy";
       insertedDevicePolicy = "apply-policy";
       presentControllerPolicy = "keep";
-      IPCAllowedUsers = [ "root" config.rice.admin ];
+      IPCAllowedUsers = [
+        "root"
+        config.rice.admin
+      ];
     };
 
     # ─── Thème Stylix : Ayu Dark statique ────────────────────────────────
