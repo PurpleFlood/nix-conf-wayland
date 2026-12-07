@@ -16,7 +16,7 @@ in
   # ─── Modules et réglages du rice ───────────────────────────────────────
   rice = {
     terminal = "ghostty";
-    shell = "dms"; # Dux Modular Shell (remplace Noctalia)
+    shell = "noctalia"; # Dux Modular Shell (remplace Noctalia)
     greeterDisabledOutputs = [
       "DP-1"
       "HDMI-A-2"
