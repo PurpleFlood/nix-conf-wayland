@@ -16,7 +16,7 @@
     tailscale.enable = true;
     apps.enable = true;
     dev.enable = true;
-    music.enable = true;
+    # music : coupée sur le T470 (sur le PC fixe uniquement)
     virtualisation.enable = true;
     zen.enable = true;
     searxng.enable = true;
@@ -25,6 +25,24 @@
     vpn.enable = true;
     activitywatch.enable = true;
     homeNetwork.enable = true;
+
+    # ── Pentest : toutes les catégories ─────────────────────────────────
+    pentest = {
+      recon = true;
+      web = true;
+      exploit = true;
+      wireless = true;
+      passwords = true;
+      reversing = true;
+      forensics = true;
+      postexploit = true;
+    };
+
+    # ── OSINT : infra et données (en complément du pentest) ────────────
+    osint = {
+      infra = true;
+      data = true;
+    };
   };
 
   # ─── Démarrage : Limine (thème et fond appliqués par Stylix) ────────────

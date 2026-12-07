@@ -15,7 +15,14 @@
       aiAgents = false; # Claude Code / opencode : pas d'AVX sur le Core 2 Duo
     };
     vpn.enable = true;
+    tor.enable = true;
     homeNetwork.enable = true;
+
+    # ── OSINT : vocation principale du R400 ────────────────────────────
+    osint.enable = true; # les 4 catégories (tout est léger, CLI)
+
+    # ── Pentest : reconnaissance seule (outils légers pour le Core 2 Duo)
+    pentest.recon = true;
   };
 
   # BIOS classique (pas d'UEFI) : GRUB sur le disque entier.

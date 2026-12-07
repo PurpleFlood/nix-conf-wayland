@@ -34,5 +34,7 @@
     ./home-network.nix # DNS local + certificat (réseau de la maison)
     ./tailscale.nix # accès à distance à la machine, où qu'elle soit
     ./activitywatch.nix # suivi du temps passé (applis, fenêtres, sites), en local
+    ./pentest.nix # outils de pentest par sous-catégorie (recon, web, exploit…)
+    ./osint.nix # renseignement en sources ouvertes (personnes, infra, données…)
   ];
 }
