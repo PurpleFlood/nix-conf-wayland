@@ -20,6 +20,12 @@ let
 in
 {
   stylix.targets.sway.enable = false;
+  stylix.targets.swaylock.enable = false;
+  stylix.targets.waybar.enable = false;
+  stylix.targets.mako.enable = false;
+  stylix.targets.wofi.enable = false;
+  stylix.targets.foot.enable = false;
+
   wayland.windowManager.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
