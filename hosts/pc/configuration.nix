@@ -120,6 +120,8 @@ in
   boot.kernelParams = [
     "iommu=pt"
   ];
+
+  nix.gc.options = "--delete-older-than 7d";
   # Version de la PREMIÈRE installation du PC : ne pas changer.
   system.stateVersion = "26.05";
 }
