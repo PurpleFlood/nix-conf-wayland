@@ -19,6 +19,7 @@ let
   screenshotDir = "${config.home.homeDirectory}/Pictures/Screenshots";
 in
 {
+  stylix.targets.sway.enable = false;
   wayland.windowManager.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
