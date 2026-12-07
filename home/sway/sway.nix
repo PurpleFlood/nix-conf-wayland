@@ -52,7 +52,7 @@ in
         outer = 4;
       };
 
-      colors = {
+      colors = lib.mkForce {
         focused = {
           border = accent;
           background = bg;
