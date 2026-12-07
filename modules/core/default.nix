@@ -9,5 +9,6 @@
     ./options.nix # profil, comptes, clavier
     ./system.nix # Nix, langue, comptes, réseau, son, matériel
     ./dns.nix # DNS chiffré (DNS over HTTPS) via dnscrypt-proxy
+    ./security.nix # noyau hardened, pare-feu nftables, sysctl restrictifs
   ];
 }

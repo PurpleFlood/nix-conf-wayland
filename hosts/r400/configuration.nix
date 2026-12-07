@@ -1,14 +1,15 @@
 # THINKPAD R400 : machine légère (Core 2 Duo, 3 Go, GMA 4500).
-# Base seule + quelques modules légers.
+# OSINT + pentest léger, sécurité maximale, ultra-léger.
 { ... }:
 
 {
   imports = [ ./hardware-configuration.nix ]; # généré à l'installation
 
-  # ─── Modules et réglages du rice ───────────────────────────────────────
-  # foot (terminal par défaut) : la GMA 4500 n'a qu'OpenGL 2.1, Ghostty ne
-  # démarre pas.
+  # ─── Profil et modules du rice ─────────────────────────────────────────
   rice = {
+    # Sway : rice léger adapté des dotfiles Gentoo (Ayu Dark, Waybar, Wofi).
+    profile = "sway";
+
     dev = {
       enable = true;
       aiAgents = false; # Claude Code / opencode : pas d'AVX sur le Core 2 Duo
@@ -31,6 +32,9 @@
 
   # Petit disque : ménage plus fréquent.
   nix.gc.options = "--delete-older-than 7d";
+
+  # IPv6 désactivé (comme sur le Gentoo R400).
+  networking.enableIPv6 = false;
 
   system.stateVersion = "26.05";
 }

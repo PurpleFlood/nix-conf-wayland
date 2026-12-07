@@ -37,6 +37,8 @@ in
     vpn.enable = true;
     activitywatch.enable = true;
     homeNetwork.enable = true;
+    # Le noyau hardened est incompatible avec le pilote propriétaire NVIDIA.
+    security.hardenedKernel = false;
   };
 
   # Écrans, bureaux et réglages utilisateur propres au PC
@@ -49,7 +51,7 @@ in
     enableEditor = false;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.tmp.useTmpfs = true;
+  # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
 
   # ─── Wi-Fi : clé USB Realtek (pilote morrownr) ──────────────────────────
   boot.extraModulePackages = [ wifi ];

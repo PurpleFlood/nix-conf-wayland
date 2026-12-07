@@ -33,7 +33,7 @@
     enableEditor = false; # empêche de modifier les entrées au démarrage
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.tmp.useTmpfs = true;
+  # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
 
   # Version de la PREMIÈRE installation du T470 : ne pas changer.
   system.stateVersion = "26.05";

@@ -18,12 +18,14 @@
     profile = lib.mkOption {
       type = lib.types.enum [
         "niri"
+        "sway"
         "simple"
       ];
       default = "niri";
       description = ''
         Bureau de la machine :
         - "niri"   : ton rice (niri, waybar, Stylix, ton home-manager) ;
+        - "sway"   : rice léger pour le R400 (sway, waybar, wofi, Ayu Dark) ;
         - "simple" : un bureau classique pour débutant (Cinnamon, Plasma ou XFCE).
       '';
     };
