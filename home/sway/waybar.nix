@@ -20,20 +20,36 @@ in
       layer = "top";
       position = "top";
       exclusive = false;
-      start_hidden = true;
+      start_hidden = false;
       margin = "6 8 0 8";
 
       modules-left = [ "sway/workspaces" ];
       modules-center = [ "clock" ];
       modules-right = [
-        "cpu" "memory" "disk" "network" "custom/vpn"
-        "wireplumber" "battery" "tray" "custom/power"
+        "cpu"
+        "memory"
+        "disk"
+        "network"
+        "custom/vpn"
+        "wireplumber"
+        "battery"
+        "tray"
+        "custom/power"
       ];
 
-      clock = { format = "{:%H:%M  %d/%m}"; };
-      cpu = { format = " {usage}%"; };
-      memory = { format = " {percentage}%"; };
-      disk = { format = "󰋊 {percentage_used}%"; path = "/"; };
+      clock = {
+        format = "{:%H:%M  %d/%m}";
+      };
+      cpu = {
+        format = " {usage}%";
+      };
+      memory = {
+        format = " {percentage}%";
+      };
+      disk = {
+        format = "󰋊 {percentage_used}%";
+        path = "/";
+      };
 
       network = {
         format-wifi = " {ipaddr}";
@@ -52,7 +68,11 @@ in
       wireplumber = {
         format = "{icon} {volume}%";
         format-muted = "󰝟";
-        format-icons = [ "󰕿" "󰖀" "󰕾" ];
+        format-icons = [
+          "󰕿"
+          "󰖀"
+          "󰕾"
+        ];
         on-click = "footclient pulsemixer";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         scroll-step = 5;
@@ -61,10 +81,18 @@ in
       battery = {
         format = "{icon} {capacity}%";
         format-charging = "󰂄 {capacity}%";
-        format-icons = [ "󰁺" "󰁼" "󰁾" "󰂀" "󰁹" ];
+        format-icons = [
+          "󰁺"
+          "󰁼"
+          "󰁾"
+          "󰂀"
+          "󰁹"
+        ];
       };
 
-      tray = { spacing = 8; };
+      tray = {
+        spacing = 8;
+      };
 
       "custom/power" = {
         format = "󰐥";

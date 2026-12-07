@@ -12,7 +12,7 @@
   rice = {
     keyboard = "us"; # clavier physique en QWERTY
     terminal = "ghostty";
-    shell = "dms"; # Dux Modular Shell
+    shell = "noctalia"; # Dux Modular Shell
     tailscale.enable = true;
     apps.enable = true;
     dev.enable = true;
