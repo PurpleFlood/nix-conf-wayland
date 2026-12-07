@@ -2,14 +2,19 @@
 # Heretic (PyTorch CUDA via uv).
 #
 #   rice.ai.enable = true;
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Heretic via uv : le PyTorch de PyPI embarque CUDA (celui de nixpkgs est CPU)
-  heretic = pkgs.writeShellScriptBin "heretic" ''
-    export LD_LIBRARY_PATH=/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
-    exec ${pkgs.uv}/bin/uvx --python 3.12 --from heretic-llm heretic "$@"
-  '';
+  #  heretic = pkgs.writeShellScriptBin "heretic" ''
+  #  export LD_LIBRARY_PATH=/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+  #    exec ${pkgs.uv}/bin/uvx --python 3.12 --from heretic-llm heretic "$@"
+  #  '';
 in
 {
   options.rice.ai.enable = lib.mkEnableOption "l'IA locale (Ollama, LM Studio, AnythingLLM)";
@@ -45,7 +50,7 @@ in
 
     home-manager.users.${config.rice.user}.home.packages = [
       pkgs.lmstudio
-      heretic
+      #     heretic
     ];
   };
 }

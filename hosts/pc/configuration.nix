@@ -116,6 +116,9 @@ in
       ];
     };
 
+  boot.kernelParams = [
+    "iommu=pt"
+  ];
   # Version de la PREMIÈRE installation du PC : ne pas changer.
   system.stateVersion = "26.05";
 }

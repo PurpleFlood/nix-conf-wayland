@@ -39,6 +39,7 @@ in
         cargo
         jdk21
         dotnet-sdk
+        python3
 
         # Notes
         cherrytree
