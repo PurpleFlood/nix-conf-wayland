@@ -54,6 +54,7 @@ in
 
         # Automatisation
         ansible
+        colmena
 
         # Monitoring réseau
         sniffnet
