@@ -40,6 +40,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Gestionnaire de fichiers natif Wayland (remplace Thunar sur le profil niri).
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+
     # Tes données personnelles (nom du compte admin, IP du homelab, certificat,
     # e-mail, favoris…), dans un dépôt PRIVÉ : seul toi peux le récupérer (clé SSH).
     # Si tu reprends cette config : remplace l'adresse par celle de ton propre
@@ -62,6 +67,7 @@
       home-manager,
       stylix,
       niri,
+      luciole,
       dms,
       zen-browser,
       private,
@@ -92,6 +98,7 @@
             # Modules home-manager venant d'autres flakes (utilisés par le profil niri et le module zen)
             hmInputs = {
               niri = niri.homeModules;
+              luciole = luciole.homeModules;
               zen-browser = zen-browser.homeModules;
               dms = dms.homeModules;
             };

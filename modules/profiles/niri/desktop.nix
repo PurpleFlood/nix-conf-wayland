@@ -91,14 +91,20 @@ in
     };
 
     # ─── Fichiers : Thunar (graphique) — yazi (terminal) est dans home/ ────
-    programs.thunar = {
-      enable = true;
-      plugins = with pkgs; [
-        thunar-archive-plugin
-        thunar-volman
-      ];
-    };
-    services.gvfs.enable = true; # corbeille, disques, réseau dans Thunar
+    #programs.thunar = {
+    #enable = true;
+    #plugins = with pkgs; [
+    #thunar-archive-plugin
+    #thunar-volman
+    #];
+    #};
+    #services.gvfs.enable = true; # corbeille, disques, réseau dans Thunar
+    #services.tumbler.enable = true; # miniatures d'images
+
+    # ─── Fichiers : Luciole (graphique) — yazi (terminal) est dans home/ ────
+    # Luciole : gestionnaire de fichiers natif Wayland, GPU-acceleré, sans GTK/Qt.
+    # Le paquet et le module HM sont fournis par le flake github:noctalia-dev/luciole.
+    services.gvfs.enable = true; # corbeille, disques, réseau dans Luciole
     services.tumbler.enable = true; # miniatures d'images
 
     # Règles udev de swayosd : régler la luminosité sans être root.

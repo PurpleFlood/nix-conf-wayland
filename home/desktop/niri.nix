@@ -28,65 +28,236 @@ let
   shell = osConfig.rice.shell;
   classic = shell == "classic";
 
-  noctalia = args: [ "noctalia-shell" "ipc" "call" ] ++ args;
-  dms = args: [ "dms" "ipc" "call" ] ++ args;
+  noctalia =
+    args:
+    [
+      "noctalia-shell"
+      "ipc"
+      "call"
+    ]
+    ++ args;
+  dms =
+    args:
+    [
+      "dms"
+      "ipc"
+      "call"
+    ]
+    ++ args;
 
   # Commandes sémantiques : chaque raccourci appelle sc.<action> sans savoir
   # quel shell est actif. Ajouter un 4e shell = une ligne par action.
   sc = {
     launcher =
-      if classic then "anyrun"
-      else if shell == "dms" then dms [ "spotlight" "toggle" ]
-      else noctalia [ "launcher" "toggle" ];
+      if classic then
+        "anyrun"
+      else if shell == "dms" then
+        dms [
+          "spotlight"
+          "toggle"
+        ]
+      else
+        noctalia [
+          "launcher"
+          "toggle"
+        ];
     clipboard =
-      if classic then "clipboard-menu"
-      else if shell == "dms" then dms [ "clipboard" "toggle" ]
-      else noctalia [ "launcher" "clipboard" ];
+      if classic then
+        "clipboard-menu"
+      else if shell == "dms" then
+        dms [
+          "clipboard"
+          "toggle"
+        ]
+      else
+        noctalia [
+          "launcher"
+          "clipboard"
+        ];
     sessionMenu =
-      if classic then "power-menu"
-      else if shell == "dms" then dms [ "powermenu" "toggle" ]
-      else noctalia [ "sessionMenu" "toggle" ];
+      if classic then
+        "power-menu"
+      else if shell == "dms" then
+        dms [
+          "powermenu"
+          "toggle"
+        ]
+      else
+        noctalia [
+          "sessionMenu"
+          "toggle"
+        ];
     lock =
-      if classic then "gtklock"
-      else if shell == "dms" then dms [ "lock" "lock" ]
-      else noctalia [ "lockScreen" "lock" ];
+      if classic then
+        "gtklock"
+      else if shell == "dms" then
+        dms [
+          "lock"
+          "lock"
+        ]
+      else
+        noctalia [
+          "lockScreen"
+          "lock"
+        ];
     barToggle =
-      if classic then [ "systemctl" "--user" "kill" "--signal=SIGUSR1" "waybar.service" ]
-      else if shell == "dms" then dms [ "bar" "toggle" ]
-      else noctalia [ "bar" "toggle" ];
+      if classic then
+        [
+          "systemctl"
+          "--user"
+          "kill"
+          "--signal=SIGUSR1"
+          "waybar.service"
+        ]
+      else if shell == "dms" then
+        dms [
+          "bar"
+          "toggle"
+        ]
+      else
+        noctalia [
+          "bar"
+          "toggle"
+        ];
     wallpaper =
-      if classic then [ "wallpaper" ]
-      else if shell == "dms" then dms [ "dash" "toggle" "wallpaper" ]
-      else noctalia [ "wallpaper" "toggle" ];
+      if classic then
+        [ "wallpaper" ]
+      else if shell == "dms" then
+        dms [
+          "dash"
+          "toggle"
+          "wallpaper"
+        ]
+      else
+        noctalia [
+          "wallpaper"
+          "toggle"
+        ];
     volUp =
-      if classic then [ "swayosd-client" "--output-volume" "raise" ]
-      else if shell == "dms" then dms [ "audio" "increment" "3" ]
-      else noctalia [ "volume" "increase" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--output-volume"
+          "raise"
+        ]
+      else if shell == "dms" then
+        dms [
+          "audio"
+          "increment"
+          "3"
+        ]
+      else
+        noctalia [
+          "volume"
+          "increase"
+        ];
     volDown =
-      if classic then [ "swayosd-client" "--output-volume" "lower" ]
-      else if shell == "dms" then dms [ "audio" "decrement" "3" ]
-      else noctalia [ "volume" "decrease" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--output-volume"
+          "lower"
+        ]
+      else if shell == "dms" then
+        dms [
+          "audio"
+          "decrement"
+          "3"
+        ]
+      else
+        noctalia [
+          "volume"
+          "decrease"
+        ];
     volMute =
-      if classic then [ "swayosd-client" "--output-volume" "mute-toggle" ]
-      else if shell == "dms" then dms [ "audio" "mute" ]
-      else noctalia [ "volume" "muteOutput" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--output-volume"
+          "mute-toggle"
+        ]
+      else if shell == "dms" then
+        dms [
+          "audio"
+          "mute"
+        ]
+      else
+        noctalia [
+          "volume"
+          "muteOutput"
+        ];
     micMute =
-      if classic then [ "swayosd-client" "--input-volume" "mute-toggle" ]
-      else if shell == "dms" then dms [ "mic" "mute" ]
-      else noctalia [ "volume" "muteInput" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--input-volume"
+          "mute-toggle"
+        ]
+      else if shell == "dms" then
+        dms [
+          "mic"
+          "mute"
+        ]
+      else
+        noctalia [
+          "volume"
+          "muteInput"
+        ];
     brightUp =
-      if classic then [ "swayosd-client" "--brightness" "raise" ]
-      else if shell == "dms" then dms [ "brightness" "increment" "5" "" ]
-      else noctalia [ "brightness" "increase" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--brightness"
+          "raise"
+        ]
+      else if shell == "dms" then
+        dms [
+          "brightness"
+          "increment"
+          "5"
+          ""
+        ]
+      else
+        noctalia [
+          "brightness"
+          "increase"
+        ];
     brightDown =
-      if classic then [ "swayosd-client" "--brightness" "lower" ]
-      else if shell == "dms" then dms [ "brightness" "decrement" "5" "" ]
-      else noctalia [ "brightness" "decrease" ];
+      if classic then
+        [
+          "swayosd-client"
+          "--brightness"
+          "lower"
+        ]
+      else if shell == "dms" then
+        dms [
+          "brightness"
+          "decrement"
+          "5"
+          ""
+        ]
+      else
+        noctalia [
+          "brightness"
+          "decrease"
+        ];
     # DMS seulement
-    controlCenter = dms [ "control-center" "toggle" ];
-    settings = dms [ "settings" "focusOrToggle" ];
-    notifications = dms [ "notifications" "toggle" ];
-    processList = dms [ "processlist" "focusOrToggle" ];
+    controlCenter = dms [
+      "control-center"
+      "toggle"
+    ];
+    settings = dms [
+      "settings"
+      "focusOrToggle"
+    ];
+    notifications = dms [
+      "notifications"
+      "toggle"
+    ];
+    processList = dms [
+      "processlist"
+      "focusOrToggle"
+    ];
   };
 
   # Touches de la rangée des chiffres pour les bureaux 1 à 5.
@@ -183,131 +354,139 @@ in
     # Noctalia / DMS : lancé par leur propre service systemd.
     spawn-at-startup =
       lib.optional classic { sh = "sleep 1 && wallpaper restore"; }
-    # Ghostty reste chargé en arrière-plan : les fenêtres s'ouvrent instantanément.
-    ++ lib.optional ghostty {
-      command = [
-        "systemctl"
-        "--user"
-        "start"
-        "app-com.mitchellh.ghostty.service"
-      ];
-    };
+      # Ghostty reste chargé en arrière-plan : les fenêtres s'ouvrent instantanément.
+      ++ lib.optional ghostty {
+        command = [
+          "systemctl"
+          "--user"
+          "start"
+          "app-com.mitchellh.ghostty.service"
+        ];
+      };
 
     hotkey-overlay.skip-at-startup = true;
 
-    binds = workspaceBinds // {
-      # ── Applis ─────────────────────────────────────────────────────
-      "Mod+Return".action.spawn =
-        if ghostty then
-          [
-            "ghostty"
-            "+new-window"
-          ]
-        else
-          [ "foot" ];
-      "Mod+D".action.spawn = sc.launcher;
-      "Mod+E".action.spawn-sh = "${osConfig.rice.terminalExec} yazi";
-      "Mod+Shift+E".action.spawn = "thunar";
-      "Mod+V".action.spawn = sc.clipboard; # historique du presse-papiers
-      "Mod+Shift+Escape".action.spawn = sc.sessionMenu; # éteindre, redémarrer, se déconnecter
-      "Mod+Alt+L".action.spawn = sc.lock;
-      "Mod+Shift+Slash".action.show-hotkey-overlay = [ ]; # aide des raccourcis
-      "Mod+B".action.spawn = sc.barToggle; # masquer / afficher la barre
-    }
-    # Noctalia : panneau de contrôle et réglages.
-    // lib.optionalAttrs (shell == "noctalia") {
-      "Mod+N".action.spawn = noctalia [ "controlCenter" "toggle" ];
-      "Mod+Shift+N".action.spawn = noctalia [ "settings" "toggle" ];
-    }
-    # DMS : centre de contrôle, réglages, notifications, moniteur système.
-    // lib.optionalAttrs (shell == "dms") {
-      "Mod+N".action.spawn = sc.controlCenter;
-      "Mod+Shift+N".action.spawn = sc.settings;
-      "Mod+Ctrl+N".action.spawn = sc.notifications;
-      "Ctrl+Alt+Delete".action.spawn = sc.processList;
-    }
-    // {
+    binds =
+      workspaceBinds
+      // {
+        # ── Applis ─────────────────────────────────────────────────────
+        "Mod+Return".action.spawn =
+          if ghostty then
+            [
+              "ghostty"
+              "+new-window"
+            ]
+          else
+            [ "foot" ];
+        "Mod+D".action.spawn = sc.launcher;
+        "Mod+E".action.spawn = "luciole";
+        "Mod+Shift+E".action.spawn = "thunar";
+        "Mod+V".action.spawn = sc.clipboard; # historique du presse-papiers
+        "Mod+Shift+Escape".action.spawn = sc.sessionMenu; # éteindre, redémarrer, se déconnecter
+        "Mod+Alt+L".action.spawn = sc.lock;
+        "Mod+Shift+Slash".action.show-hotkey-overlay = [ ]; # aide des raccourcis
+        "Mod+B".action.spawn = sc.barToggle; # masquer / afficher la barre
+      }
+      # Noctalia : panneau de contrôle et réglages.
+      // lib.optionalAttrs (shell == "noctalia") {
+        "Mod+N".action.spawn = noctalia [
+          "controlCenter"
+          "toggle"
+        ];
+        "Mod+Shift+N".action.spawn = noctalia [
+          "settings"
+          "toggle"
+        ];
+      }
+      # DMS : centre de contrôle, réglages, notifications, moniteur système.
+      // lib.optionalAttrs (shell == "dms") {
+        "Mod+N".action.spawn = sc.controlCenter;
+        "Mod+Shift+N".action.spawn = sc.settings;
+        "Mod+Ctrl+N".action.spawn = sc.notifications;
+        "Ctrl+Alt+Delete".action.spawn = sc.processList;
+      }
+      // {
 
-      # ── Fenêtres ───────────────────────────────────────────────────
-      "Mod+Q".action.close-window = [ ];
-      "Mod+F".action.maximize-column = [ ];
-      "Mod+Shift+F".action.fullscreen-window = [ ];
-      "Mod+R".action.switch-preset-column-width = [ ];
-      "Mod+Space".action.toggle-window-floating = [ ];
-      "Mod+Shift+Space".action.switch-layout = "next"; # AZERTY ↔ QWERTY
-      "Mod+Tab".action.toggle-overview = [ ]; # vue d'ensemble
+        # ── Fenêtres ───────────────────────────────────────────────────
+        "Mod+Q".action.close-window = [ ];
+        "Mod+F".action.maximize-column = [ ];
+        "Mod+Shift+F".action.fullscreen-window = [ ];
+        "Mod+R".action.switch-preset-column-width = [ ];
+        "Mod+Space".action.toggle-window-floating = [ ];
+        "Mod+Shift+Space".action.switch-layout = "next"; # AZERTY ↔ QWERTY
+        "Mod+Tab".action.toggle-overview = [ ]; # vue d'ensemble
 
-      "Mod+Left".action.focus-column-left = [ ];
-      "Mod+Right".action.focus-column-right = [ ];
-      "Mod+Up".action.focus-window-up = [ ];
-      "Mod+Down".action.focus-window-down = [ ];
-      "Mod+H".action.focus-column-left = [ ];
-      "Mod+L".action.focus-column-right = [ ];
-      "Mod+K".action.focus-window-up = [ ];
-      "Mod+J".action.focus-window-down = [ ];
+        "Mod+Left".action.focus-column-left = [ ];
+        "Mod+Right".action.focus-column-right = [ ];
+        "Mod+Up".action.focus-window-up = [ ];
+        "Mod+Down".action.focus-window-down = [ ];
+        "Mod+H".action.focus-column-left = [ ];
+        "Mod+L".action.focus-column-right = [ ];
+        "Mod+K".action.focus-window-up = [ ];
+        "Mod+J".action.focus-window-down = [ ];
 
-      "Mod+Ctrl+Left".action.move-column-left = [ ];
-      "Mod+Ctrl+Right".action.move-column-right = [ ];
-      "Mod+Ctrl+Up".action.move-window-up = [ ];
-      "Mod+Ctrl+Down".action.move-window-down = [ ];
+        "Mod+Ctrl+Left".action.move-column-left = [ ];
+        "Mod+Ctrl+Right".action.move-column-right = [ ];
+        "Mod+Ctrl+Up".action.move-window-up = [ ];
+        "Mod+Ctrl+Down".action.move-window-down = [ ];
 
-      # Même chose en version vim (h j k l)
-      "Mod+Ctrl+H".action.move-column-left = [ ];
-      "Mod+Ctrl+L".action.move-column-right = [ ];
-      "Mod+Ctrl+K".action.move-window-up = [ ];
-      "Mod+Ctrl+J".action.move-window-down = [ ];
+        # Même chose en version vim (h j k l)
+        "Mod+Ctrl+H".action.move-column-left = [ ];
+        "Mod+Ctrl+L".action.move-column-right = [ ];
+        "Mod+Ctrl+K".action.move-window-up = [ ];
+        "Mod+Ctrl+J".action.move-window-down = [ ];
 
-      # Empiler / dépiler une fenêtre dans la colonne voisine.
-      "Mod+Comma".action.consume-window-into-column = [ ];
-      "Mod+Period".action.expel-window-from-column = [ ];
+        # Empiler / dépiler une fenêtre dans la colonne voisine.
+        "Mod+Comma".action.consume-window-into-column = [ ];
+        "Mod+Period".action.expel-window-from-column = [ ];
 
-      # ── Bureaux (Mod + 1 à 5 : générés plus haut selon le clavier) ──
-      "Mod+Page_Down".action.focus-workspace-down = [ ];
-      "Mod+Page_Up".action.focus-workspace-up = [ ];
+        # ── Bureaux (Mod + 1 à 5 : générés plus haut selon le clavier) ──
+        "Mod+Page_Down".action.focus-workspace-down = [ ];
+        "Mod+Page_Up".action.focus-workspace-up = [ ];
 
-      # ── Captures d'écran ───────────────────────────────────────────
-      # Intégrées à niri : sélection → presse-papiers + fichier.
-      "Print".action.screenshot = [ ];
-      "Mod+Print".action.screenshot-window = [ ];
-      # Avec annotation : zone → satty → presse-papiers.
-      "Mod+Shift+W".action.spawn = sc.wallpaper; # choisir un fond d'écran (+ palette)
-      "Mod+Shift+S".action.spawn-sh = ''grim -g "$(slurp)" - | satty --filename -'';
+        # ── Captures d'écran ───────────────────────────────────────────
+        # Intégrées à niri : sélection → presse-papiers + fichier.
+        "Print".action.screenshot = [ ];
+        "Mod+Print".action.screenshot-window = [ ];
+        # Avec annotation : zone → satty → presse-papiers.
+        "Mod+Shift+W".action.spawn = sc.wallpaper; # choisir un fond d'écran (+ palette)
+        "Mod+Shift+S".action.spawn-sh = ''grim -g "$(slurp)" - | satty --filename -'';
 
-      # ── Son, luminosité, musique (affichage : swayosd ou Noctalia) ─
-      "XF86AudioRaiseVolume" = {
-        allow-when-locked = true;
-        action.spawn = sc.volUp;
+        # ── Son, luminosité, musique (affichage : swayosd ou Noctalia) ─
+        "XF86AudioRaiseVolume" = {
+          allow-when-locked = true;
+          action.spawn = sc.volUp;
+        };
+        "XF86AudioLowerVolume" = {
+          allow-when-locked = true;
+          action.spawn = sc.volDown;
+        };
+        "XF86AudioMute" = {
+          allow-when-locked = true;
+          action.spawn = sc.volMute;
+        };
+        "XF86AudioMicMute" = {
+          allow-when-locked = true;
+          action.spawn = sc.micMute;
+        };
+        "XF86MonBrightnessUp".action.spawn = sc.brightUp;
+        "XF86MonBrightnessDown".action.spawn = sc.brightDown;
+        "XF86AudioPlay".action.spawn = [
+          "playerctl"
+          "play-pause"
+        ];
+        "XF86AudioNext".action.spawn = [
+          "playerctl"
+          "next"
+        ];
+        "XF86AudioPrev".action.spawn = [
+          "playerctl"
+          "previous"
+        ];
+
+        # ── Session ────────────────────────────────────────────────────
+        "Mod+Shift+P".action.power-off-monitors = [ ];
       };
-      "XF86AudioLowerVolume" = {
-        allow-when-locked = true;
-        action.spawn = sc.volDown;
-      };
-      "XF86AudioMute" = {
-        allow-when-locked = true;
-        action.spawn = sc.volMute;
-      };
-      "XF86AudioMicMute" = {
-        allow-when-locked = true;
-        action.spawn = sc.micMute;
-      };
-      "XF86MonBrightnessUp".action.spawn = sc.brightUp;
-      "XF86MonBrightnessDown".action.spawn = sc.brightDown;
-      "XF86AudioPlay".action.spawn = [
-        "playerctl"
-        "play-pause"
-      ];
-      "XF86AudioNext".action.spawn = [
-        "playerctl"
-        "next"
-      ];
-      "XF86AudioPrev".action.spawn = [
-        "playerctl"
-        "previous"
-      ];
-
-      # ── Session ────────────────────────────────────────────────────
-      "Mod+Shift+P".action.power-off-monitors = [ ];
-    };
   };
 
   # Couleurs de niri générées par matugen : fichier inclus À LA FIN de la config,

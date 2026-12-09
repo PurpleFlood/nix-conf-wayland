@@ -83,20 +83,26 @@ in
 
     (lib.mkIf enabled {
       # Ton rice côté utilisateur (home/), pour la personne qui utilise le bureau.
-      home-manager.users.${config.rice.user}.imports =
-        [
-          hmInputs.niri.config # option programs.niri.settings (niri-flake)
-          hmInputs.niri.stylix # couleurs Stylix appliquées à niri
-          ../../../home
-        ]
-        # Barre, lanceur, notifications : selon le rice choisi.
-        ++ (if classic then [ ../../../home/desktop/shell-classic.nix ]
-            else if isDms then [
-              hmInputs.dms.dank-material-shell
-              hmInputs.dms.niri
-              ../../../home/desktop/shell-dms.nix
-            ]
-            else [ ../../../home/desktop/shell-noctalia.nix ]);
+      home-manager.users.${config.rice.user}.imports = [
+        hmInputs.niri.config # option programs.niri.settings (niri-flake)
+        hmInputs.niri.stylix # couleurs Stylix appliquées à niri
+        hmInputs.luciole.default # gestionnaire de fichiers luciole
+        { programs.luciole.enable = true; }
+        ../../../home
+      ]
+      # Barre, lanceur, notifications : selon le rice choisi.
+      ++ (
+        if classic then
+          [ ../../../home/desktop/shell-classic.nix ]
+        else if isDms then
+          [
+            hmInputs.dms.dank-material-shell
+            hmInputs.dms.niri
+            ../../../home/desktop/shell-dms.nix
+          ]
+        else
+          [ ../../../home/desktop/shell-noctalia.nix ]
+      );
 
       # PAM : authentification pour l'écran de verrouillage DMS
       security.pam.services = lib.mkIf isDms {
@@ -107,6 +113,7 @@ in
       systemd.user.services.niri-flake-polkit = lib.mkIf isDms {
         enable = false;
       };
+
     })
 
     # Entrée « noctalia » au démarrage : tout le système est construit une 2e fois,
