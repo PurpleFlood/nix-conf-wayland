@@ -45,6 +45,11 @@
       url = "github:noctalia-dev/luciole";
     };
 
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Tes données personnelles (nom du compte admin, IP du homelab, certificat,
     # e-mail, favoris…), dans un dépôt PRIVÉ : seul toi peux le récupérer (clé SSH).
     # Si tu reprends cette config : remplace l'adresse par celle de ton propre
@@ -68,6 +73,7 @@
       stylix,
       niri,
       luciole,
+      noctalia-greeter,
       dms,
       zen-browser,
       private,
@@ -109,7 +115,7 @@
             { networking.hostName = nixpkgs.lib.mkDefault host; }
             stylix.nixosModules.stylix
             dms.nixosModules.dank-material-shell
-
+            noctalia-greeter.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;

@@ -13,30 +13,30 @@ let
   # ── Écran de connexion : ReGreet lancé dans un mini-niri ──────────────
   # (au lieu de cage, qui étale la fenêtre sur tous les écrans et ignore
   # la disposition du clavier).
-  keyboard = config.rice.keyboard;
+  # keyboard = config.rice.keyboard;
+  #
+  # # Écrans éteints pendant la connexion : ReGreet n'apparaît que sur l'écran
+  # # principal. La session niri rallume ensuite tous les écrans.
+  # disabledOutputs = config.rice.greeterDisabledOutputs;
 
-  # Écrans éteints pendant la connexion : ReGreet n'apparaît que sur l'écran
-  # principal. La session niri rallume ensuite tous les écrans.
-  disabledOutputs = config.rice.greeterDisabledOutputs;
-
-  niriGreeter = pkgs.writeText "niri-greeter.kdl" ''
-    input {
-        keyboard {
-            xkb {
-                layout "${keyboard}"
-            }
-        }
-    }
-    ${lib.concatMapStrings (output: ''
-      output "${output}" {
-          off
-      }
-    '') disabledOutputs}
-    hotkey-overlay {
-        skip-at-startup
-    }
-    spawn-sh-at-startup "${lib.getExe config.programs.regreet.package}; ${lib.getExe pkgs.niri} msg action quit --skip-confirmation"
-  '';
+  # niriGreeter = pkgs.writeText "niri-greeter.kdl" ''
+  #   input {
+  #       keyboard {
+  #           xkb {
+  #               layout "${keyboard}"
+  #           }
+  #       }
+  #   }
+  #   ${lib.concatMapStrings (output: ''
+  #     output "${output}" {
+  #         off
+  #     }
+  #   '') disabledOutputs}
+  #   hotkey-overlay {
+  #       skip-at-startup
+  #   }
+  #   spawn-sh-at-startup "${lib.getExe config.programs.regreet.package}; ${lib.getExe pkgs.niri} msg action quit --skip-confirmation"
+  # '';
 in
 {
   config = lib.mkIf (config.rice.profile == "niri") {
@@ -49,14 +49,23 @@ in
     # ─── Écran de connexion : greetd + ReGreet ─────────────────────────────
     # Au démarrage : choix de l'utilisateur et de la session, puis lance niri.
     # Couleurs, police, curseur et fond : appliqués par Stylix.
-    services.greetd.settings.default_session.command =
-      "${pkgs.dbus}/bin/dbus-run-session ${lib.getExe pkgs.niri} -c ${niriGreeter}";
+    # services.greetd.settings.default_session.command =
+    #   "${pkgs.dbus}/bin/dbus-run-session ${lib.getExe pkgs.niri} -c ${niriGreeter}";
+    #
+    # programs.regreet = {
+    #   enable = true;
+    #   iconTheme = {
+    #     package = pkgs.papirus-icon-theme;
+    #     name = "Papirus-Dark";
+    #   };
+    # };
 
-    programs.regreet = {
+    # ─── Écran de connexion : Noctalia Greeter ─────────────────────────────
+    # Greeter minimaliste pour greetd, dans le style de Noctalia Shell.
+    services.displayManager.noctalia-greeter = {
       enable = true;
-      iconTheme = {
-        package = pkgs.papirus-icon-theme;
-        name = "Papirus-Dark";
+      settings = {
+        keyboard.layout = config.rice.keyboard;
       };
     };
 
