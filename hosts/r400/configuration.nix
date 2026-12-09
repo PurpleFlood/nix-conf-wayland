@@ -43,5 +43,12 @@
   # IPv6 désactivé (comme sur le Gentoo R400).
   networking.enableIPv6 = false;
 
+  # Ajout du disque dans le caddy
+  fileSystems."/home/asap/data" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   system.stateVersion = "26.05";
 }
