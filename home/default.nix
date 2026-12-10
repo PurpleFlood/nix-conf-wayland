@@ -18,6 +18,7 @@
     ./neovim.nix # Neovim + AstroNvim (config dans dotfiles/nvim)
     ./tools.nix # outils de base : CLI, images, vidéo, PDF, captures
     ./browsers/firefox.nix # réglages communs : browsers/browser-common.nix
+    ./browsers/librewolf.nix # LibreWolf : navigateur vie privée
   ];
 
   # Icônes (Stylix gère couleurs, polices et curseur, pas les icônes).
