@@ -26,7 +26,7 @@
           port = 8889;
           secret_key = private.searxngSecretKey; # dans le dépôt privé
           limiter = false; # inutile en usage perso
-          image_proxy = true; # les images passent par SearXNG (vie privée)
+          image_proxy = false; # les images passent par SearXNG (vie privée)
           outgoing.source_ips = [ "0.0.0.0" ];
         };
         search = {
