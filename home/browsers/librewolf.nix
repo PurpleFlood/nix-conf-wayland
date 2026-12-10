@@ -29,7 +29,7 @@ in
         "dom.battery.enabled" = false; # masque l'état de la batterie
 
         # ─── Durcissement supplémentaire ───────────────────────────────
-        "dom.event.clipboardevents.enabled" = false; # les sites ne détectent pas tes copier/coller
+        # "dom.event.clipboardevents.enabled" = false; # les sites ne détectent pas tes copier/coller
         "network.dns.disablePrefetch" = true; # pas de requêtes DNS en avance
         "network.prefetch-next" = false; # pas de préchargement de pages
         "beacon.enabled" = false; # pas d'analytiques silencieuses en quittant une page
@@ -38,7 +38,7 @@ in
         "ui.systemUsesDarkTheme" = 1;
         "browser.theme.toolbar-theme" = 0;
         "browser.theme.content-theme" = 0;
-        "layout.css.prefers-color-scheme.content-override" = 0;
+        "layout.css.prefers-color-scheme.content-override" = 1;
       };
       # # Customisation visuelle
       # userChrome = builtins.readFile ./chrome/userChrome.css;
