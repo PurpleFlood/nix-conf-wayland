@@ -24,7 +24,8 @@ in
         "privacy.resistFingerprinting" = true;
         "webgl.disabled" = true; # anti-fingerprint (désactiver si un site l'exige)
         "privacy.trackingprotection.enabled" = true;
-        "network.cookie.cookieBehavior" = 5; # rejette les cookies tiers (Total Cookie Protection)
+        "privacy.resistFingerprinting.exemptedDomains" = "*.youtube.com,*.googlevideo.com";
+        "network.cookie.cookieBehavior" = 4; # rejette les cookies tiers (Total Cookie Protection)
         "geo.enabled" = false; # pas de géolocalisation
         "dom.battery.enabled" = false; # masque l'état de la batterie
 
