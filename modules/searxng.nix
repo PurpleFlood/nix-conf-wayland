@@ -26,7 +26,7 @@
           port = 8889;
           secret_key = private.searxngSecretKey; # dans le dépôt privé
           limiter = false; # inutile en usage perso
-          image_proxy = false; # les images passent par SearXNG (vie privée)
+          image_proxy = true; # les images passent par SearXNG (vie privée)
           outgoing.source_ips = [ "0.0.0.0" ];
         };
         search = {
@@ -34,6 +34,24 @@
           autocomplete = "duckduckgo";
           default_lang = "fr";
         };
+        engines = [
+          {
+            name = "brave";
+            disabled = true;
+          }
+          {
+            name = "qwant";
+            disabled = false;
+          }
+          {
+            name = "yandex";
+            disabled = false;
+          }
+          {
+            name = "duckduckgo";
+            disabled = false;
+          }
+        ];
         ui = {
           default_locale = "fr";
           theme_args.simple_style = "dark";
