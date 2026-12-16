@@ -37,7 +37,7 @@ in
     activitywatch.enable = true;
     homeNetwork.enable = true;
     # Le noyau hardened est incompatible avec le pilote propriétaire NVIDIA.
-    security.hardenedKernel = true;
+    security.hardenedKernel = false;
   };
 
   # Écrans, bureaux et réglages utilisateur propres au PC
@@ -123,6 +123,12 @@ in
 
   boot.kernelParams = [
     "iommu=pt"
+  ];
+
+  boot.kernelModules = [
+    "ip_tables"
+    "iptable_filter"
+    "iptable_nat"
   ];
 
   nix.gc.options = "--delete-older-than 7d";
