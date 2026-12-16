@@ -37,7 +37,7 @@ in
     activitywatch.enable = true;
     homeNetwork.enable = true;
     # Le noyau hardened est incompatible avec le pilote propriétaire NVIDIA.
-    security.hardenedKernel = false;
+    security.hardenedKernel = true;
   };
 
   # Écrans, bureaux et réglages utilisateur propres au PC
@@ -82,14 +82,18 @@ in
     options rtw89_usb_git switch_usb_mode=y
   '';
 
-  # ─── NVIDIA RTX 3050 ───────────────────────────────────────────────────
-  services.xserver.videoDrivers = [ "nvidia" ]; # charge le pilote (aussi sous Wayland)
-  hardware.nvidia = {
-    modesetting.enable = true; # indispensable pour Wayland
-    open = false;
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
+  # # ─── NVIDIA RTX 3050 ───────────────────────────────────────────────────
+  # services.xserver.videoDrivers = [ "nvidia" ]; # charge le pilote (aussi sous Wayland)
+  # hardware.nvidia = {
+  #   modesetting.enable = true; # indispensable pour Wayland
+  #   open = false;
+  #   nvidiaSettings = true;
+  #   package = config.boot.kernelPackages.nvidiaPackages.stable;
+  # };
+
+  # ─── AMD RX 6600 XT (RDNA 2, driver amdgpu intégré au noyau) ──────────
+  services.xserver.videoDrivers = [ "amdgpu" ];
+  hardware.graphics.enable = true;
 
   # Recommandé par niri : évite que le pilote NVIDIA garde des centaines
   # de Mo de mémoire vidéo en réserve pour le compositeur.
@@ -123,5 +127,9 @@ in
 
   nix.gc.options = "--delete-older-than 7d";
   # Version de la PREMIÈRE installation du PC : ne pas changer.
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "python3.13-python-jose-3.5.0"
+  ];
   system.stateVersion = "26.05";
 }

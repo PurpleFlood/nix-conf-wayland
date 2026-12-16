@@ -109,6 +109,7 @@ in
         lutris
         protonplus
         protonup-rs
+        pyfa
       ];
     };
   };

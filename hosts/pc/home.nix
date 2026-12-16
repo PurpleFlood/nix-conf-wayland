@@ -83,13 +83,18 @@
     "Mod+Shift+Ctrl+L".action.move-column-to-monitor-right = [ ];
   };
 
-  # ─── Carte NVIDIA ──────────────────────────────────────────────────────
-  # Cache des shaders persistant (10 Go)
+  # # ─── Carte NVIDIA ──────────────────────────────────────────────────────
+  # # Cache des shaders persistant (10 Go)
+  # home.sessionVariables = {
+  #   __GL_SHADER_DISK_CACHE_SIZE = "10737418240";
+  #   __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+  # };
+
   home.sessionVariables = {
-    __GL_SHADER_DISK_CACHE_SIZE = "10737418240";
-    __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+    # Forcer le backend Vulkan pour le pilote AMD (meilleures performances)
+    AMD_VULKAN_ICD = "RADV";
   };
 
-  # Montage vidéo (a besoin de la carte NVIDIA)
-  home.packages = [ pkgs.davinci-resolve ];
+  #   # Montage vidéo (a besoin de la carte NVIDIA)
+  #   home.packages = [ pkgs.davinci-resolve ];
 }
