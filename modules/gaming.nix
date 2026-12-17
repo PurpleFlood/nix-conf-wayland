@@ -65,6 +65,9 @@ in
     #   flatpak override --user --nosocket=wayland com.nvidia.geforcenow
     services.flatpak.enable = lib.mkIf config.rice.gaming.geforceNow true;
 
+    #LACT pour la CG AMD
+    services.lact.enable = true;
+
     systemd.services.geforce-now = lib.mkIf config.rice.gaming.geforceNow {
       description = "Installation et mise à jour de GeForce NOW (Flatpak NVIDIA)";
       after = [ "network-online.target" ];
