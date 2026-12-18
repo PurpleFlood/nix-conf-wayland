@@ -2,7 +2,12 @@
 # virtuelles (virt-manager / libvirt).
 #
 #   rice.virtualisation.enable = true;
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   options.rice.virtualisation.enable = lib.mkEnableOption "les conteneurs et machines virtuelles";
@@ -19,6 +24,10 @@
       enable = true;
       qemu.swtpm.enable = true;
     };
+    # Pilote cloud-hypervisor de libvirt inutilisé (VM en QEMU) : on retire
+    # sa dépendance, le paquet cloud-hypervisor étant marqué non sûr.
+    systemd.services.virtchd.path = lib.mkForce [ ];
+
     programs.virt-manager.enable = true;
     users.users.${config.rice.user}.extraGroups = [ "libvirtd" ];
 
