@@ -36,5 +36,6 @@
     ./activitywatch.nix # suivi du temps passé (applis, fenêtres, sites), en local
     ./pentest.nix # outils de pentest par sous-catégorie (recon, web, exploit…)
     ./osint.nix # renseignement en sources ouvertes (personnes, infra, données…)
+    ./umbra.nix
   ];
 }

@@ -38,6 +38,7 @@ in
     homeNetwork.enable = true;
     # Le noyau hardened est incompatible avec le pilote propriétaire NVIDIA.
     security.hardenedKernel = false;
+    umbra.enable = true;
   };
 
   # Écrans, bureaux et réglages utilisateur propres au PC

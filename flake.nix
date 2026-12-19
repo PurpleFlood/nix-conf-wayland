@@ -138,6 +138,8 @@
       nixosConfigurations.t470 = mkHost "t470";
       nixosConfigurations.pc = mkHost "pc";
       nixosConfigurations.r400 = mkHost "r400";
+      # VM OSINT + pentest du PC fixe (image construite par `umbra-image`).
+      nixosConfigurations.umbra = mkHost "umbra";
 
       # `nix run .#vm` : construit et lance la machine virtuelle, sans installation.
       apps.${system}.vm = {
