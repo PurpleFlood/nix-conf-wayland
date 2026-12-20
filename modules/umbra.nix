@@ -140,7 +140,10 @@ in
         RemainAfterExit = true;
       };
       script = ''
-        ${virsh} net-define ${network} >/dev/null
+        # Défini une seule fois (pour changer sa config : virsh net-undefine umbra).
+        if ! ${virsh} net-info umbra >/dev/null 2>&1; then
+          ${virsh} net-define ${network} >/dev/null
+        fi
         ${virsh} net-autostart umbra >/dev/null
         if ! ${virsh} net-list --name | ${pkgs.gnugrep}/bin/grep -qx umbra; then
           ${virsh} net-start umbra

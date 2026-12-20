@@ -1,6 +1,6 @@
 # THINKPAD T470 : ce qui est propre à cette machine + les modules allumés.
 # Le socle vient de modules/core, le rice du profil niri (modules/profiles/niri + home/).
-{ ... }:
+{ lib, ... }:
 
 {
   imports = [
@@ -25,6 +25,7 @@
     vpn.enable = true;
     activitywatch.enable = true;
     homeNetwork.enable = true;
+    macRandomization = true;
 
     # ── Pentest : toutes les catégories ─────────────────────────────────
     pentest = {
@@ -44,6 +45,10 @@
       data = true;
     };
   };
+
+  # SSH installé mais pas démarré au boot.
+  # Pour l'activer ponctuellement : sudo systemctl start sshd
+  systemd.services.sshd.wantedBy = lib.mkForce [ ];
 
   # ─── Démarrage : Limine (thème et fond appliqués par Stylix) ────────────
   boot.loader.limine = {

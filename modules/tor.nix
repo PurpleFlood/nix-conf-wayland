@@ -81,6 +81,7 @@ let
       coreutils
       util-linux # setpriv
       conntrack-tools
+      hostname
     ];
     text = ''
       need_root() {
@@ -122,6 +123,12 @@ let
             exit 1
           fi
           if active || nft list table inet anon >/dev/null 2>&1; then echo "Déjà actif."; exit 0; fi
+          
+          # Sauvegarde le hostname réel et passe sur un hostname générique
+          # (le hostname est envoyé dans les requêtes DHCP : identifiant).
+          hostnamectl hostname > /run/anon-hostname-backup
+          hostnamectl hostname "localhost"
+          
           systemctl start tor.service
           nft -f ${rules}
           touch /run/anon-active
@@ -138,6 +145,11 @@ let
           need_root stop
           nft delete table inet anon 2>/dev/null || true
           rm -f /run/anon-active
+          # Restaure le hostname d'origine
+          if [ -f /run/anon-hostname-backup ]; then
+            hostnamectl hostname "$(cat /run/anon-hostname-backup)"
+            rm -f /run/anon-hostname-backup
+          fi
           systemctl stop tor.service
           resolvectl flush-caches 2>/dev/null || true
           echo "Mode anonyme désactivé."
@@ -168,7 +180,7 @@ in
     enable = lib.mkEnableOption "le mode anonyme Tor (commande anon) et Tor Browser";
     allowLan = lib.mkOption {
       type = lib.types.bool;
-      default = true;
+      default = false;
       description = "Garder l'accès direct au réseau local pendant le mode anonyme.";
     };
   };
