@@ -28,7 +28,7 @@
   # BIOS classique (pas d'UEFI) : GRUB sur le disque entier.
   boot.loader.grub = {
     enable = true;
-    device = "/dev/sda";
+    device = "/dev/disk/by-id/ata-M4-CT128M4SSD2_00000000114803222595";
     configurationLimit = 5;
   };
 
