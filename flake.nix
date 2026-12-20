@@ -2,19 +2,19 @@
   description = "Nouveau rice NixOS sous Wayland (niri) — testé d'abord en machine virtuelle";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Version la plus récente, pour quelques paquets qui doivent être très à jour
     # (SearXNG, ani-cli…). Utilisable partout sous le nom `pkgs-unstable`.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Thème global : une palette (tirée du fond d'écran) appliquée partout.
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

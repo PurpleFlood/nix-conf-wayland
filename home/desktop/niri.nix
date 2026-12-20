@@ -24,18 +24,12 @@ let
   ghostty = osConfig.rice.terminal == "ghostty";
 
   # Rice choisi (option rice.shell) : les raccourcis appellent les commandes du
-  # shell (classic = outils séparés, noctalia = Noctalia IPC, dms = DMS IPC).
+  # shell (classic = outils séparés, noctalia = Noctalia v5, dms = DMS IPC).
   shell = osConfig.rice.shell;
   classic = shell == "classic";
 
-  noctalia =
-    args:
-    [
-      "noctalia-shell"
-      "ipc"
-      "call"
-    ]
-    ++ args;
+  # Noctalia v5 : « noctalia msg <commande> ».
+  noctalia = args: [ "noctalia" "msg" ] ++ args;
   dms =
     args:
     [
@@ -57,10 +51,7 @@ let
           "toggle"
         ]
       else
-        noctalia [
-          "launcher"
-          "toggle"
-        ];
+        noctalia [ "panel-toggle" "launcher" ];
     clipboard =
       if classic then
         "clipboard-menu"
@@ -70,10 +61,7 @@ let
           "toggle"
         ]
       else
-        noctalia [
-          "launcher"
-          "clipboard"
-        ];
+        noctalia [ "panel-toggle" "clipboard" ];
     sessionMenu =
       if classic then
         "power-menu"
@@ -83,10 +71,7 @@ let
           "toggle"
         ]
       else
-        noctalia [
-          "sessionMenu"
-          "toggle"
-        ];
+        noctalia [ "panel-toggle" "session" ];
     lock =
       if classic then
         "gtklock"
@@ -96,10 +81,7 @@ let
           "lock"
         ]
       else
-        noctalia [
-          "lockScreen"
-          "lock"
-        ];
+        noctalia [ "session" "lock" ];
     barToggle =
       if classic then
         [
@@ -115,10 +97,7 @@ let
           "toggle"
         ]
       else
-        noctalia [
-          "bar"
-          "toggle"
-        ];
+        noctalia [ "bar-toggle" ];
     wallpaper =
       if classic then
         [ "wallpaper" ]
@@ -129,10 +108,7 @@ let
           "wallpaper"
         ]
       else
-        noctalia [
-          "wallpaper"
-          "toggle"
-        ];
+        noctalia [ "panel-toggle" "wallpaper" ];
     volUp =
       if classic then
         [
@@ -147,10 +123,7 @@ let
           "3"
         ]
       else
-        noctalia [
-          "volume"
-          "increase"
-        ];
+        noctalia [ "volume-up" ];
     volDown =
       if classic then
         [
@@ -165,10 +138,7 @@ let
           "3"
         ]
       else
-        noctalia [
-          "volume"
-          "decrease"
-        ];
+        noctalia [ "volume-down" ];
     volMute =
       if classic then
         [
@@ -182,10 +152,7 @@ let
           "mute"
         ]
       else
-        noctalia [
-          "volume"
-          "muteOutput"
-        ];
+        noctalia [ "volume-mute" ];
     micMute =
       if classic then
         [
@@ -199,10 +166,7 @@ let
           "mute"
         ]
       else
-        noctalia [
-          "volume"
-          "muteInput"
-        ];
+        noctalia [ "mic-mute" ];
     brightUp =
       if classic then
         [
@@ -218,10 +182,7 @@ let
           ""
         ]
       else
-        noctalia [
-          "brightness"
-          "increase"
-        ];
+        noctalia [ "brightness-up" ];
     brightDown =
       if classic then
         [
@@ -237,10 +198,7 @@ let
           ""
         ]
       else
-        noctalia [
-          "brightness"
-          "decrease"
-        ];
+        noctalia [ "brightness-down" ];
     # DMS seulement
     controlCenter = dms [
       "control-center"
@@ -389,14 +347,8 @@ in
       }
       # Noctalia : panneau de contrôle et réglages.
       // lib.optionalAttrs (shell == "noctalia") {
-        "Mod+N".action.spawn = noctalia [
-          "controlCenter"
-          "toggle"
-        ];
-        "Mod+Shift+N".action.spawn = noctalia [
-          "settings"
-          "toggle"
-        ];
+        "Mod+N".action.spawn = noctalia [ "panel-toggle" "control-center" ];
+        "Mod+Shift+N".action.spawn = noctalia [ "settings-toggle" ];
       }
       # DMS : centre de contrôle, réglages, notifications, moniteur système.
       // lib.optionalAttrs (shell == "dms") {

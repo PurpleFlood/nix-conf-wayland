@@ -50,8 +50,6 @@ in
         # Rétro-ingénierie
         ghidra
 
-        cursor-cli
-
         # Automatisation
         ansible
         colmena
@@ -61,7 +59,6 @@ in
       ]
       ++ lib.optionals cfg.aiAgents [
         claude-code
-        opencode
       ];
   };
 }

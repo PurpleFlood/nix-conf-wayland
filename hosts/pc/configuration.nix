@@ -3,14 +3,13 @@
 # les réglages utilisateur propres au PC (écrans…) sont dans ./home.nix.
 { config, ... }:
 
-let
-  # Pilote Wi-Fi hors noyau pour la clé USB Realtek RTL8852AU.
-  wifi = config.boot.kernelPackages.callPackage ../../pkgs/rtw89.nix { };
-in
 {
   imports = [
     # Disques et modules de démarrage, générés à l'installation du PC.
     ./hardware-configuration.nix
+
+    # Clé Wi-Fi USB Realtek (pilote morrownr, liste noire, usb-modeswitch).
+    ./wifi.nix
   ];
 
   # ─── Modules et réglages du rice ───────────────────────────────────────
@@ -31,7 +30,7 @@ in
     virtualisation.enable = true;
     zen.enable = true;
     searxng.enable = true;
-    i2p.enable = true;
+    # i2p.enable = true;
     tor.enable = true;
     vpn.enable = true;
     activitywatch.enable = true;
@@ -52,36 +51,6 @@ in
   };
   boot.loader.efi.canTouchEfiVariables = true;
   # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
-
-  # ─── Wi-Fi : clé USB Realtek (pilote morrownr) ──────────────────────────
-  boot.extraModulePackages = [ wifi ];
-  hardware.usb-modeswitch.enable = true;
-  # Les pilotes rtw89 du noyau ne doivent pas prendre la clé.
-  boot.blacklistedKernelModules = [
-    "rtw89_core"
-    "rtw89_usb"
-    "rtw89_pci"
-    "rtw89_8852a"
-    "rtw89_8852au"
-    "rtw89_8852ae"
-    "rtw89_8852b"
-    "rtw89_8852bu"
-    "rtw89_8852be"
-    "rtw89_8852b_common"
-    "rtw89_8851b"
-    "rtw89_8851bu"
-    "rtw89_8851be"
-    "rtw89_8852c"
-    "rtw89_8852cu"
-    "rtw89_8852ce"
-    "rtw89_8922a"
-    "rtw89_8922au"
-    "rtw89_8922ae"
-  ];
-  boot.extraModprobeConfig = ''
-    options rtw89_core_git debug_mask=0x0 disable_ps_mode=n
-    options rtw89_usb_git switch_usb_mode=y
-  '';
 
   # # ─── NVIDIA RTX 3050 ───────────────────────────────────────────────────
   # services.xserver.videoDrivers = [ "nvidia" ]; # charge le pilote (aussi sous Wayland)

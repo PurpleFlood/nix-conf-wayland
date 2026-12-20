@@ -20,7 +20,7 @@
     virtualisation.enable = true;
     zen.enable = true;
     searxng.enable = true;
-    i2p.enable = true;
+    # i2p.enable = true;
     tor.enable = true;
     vpn.enable = true;
     activitywatch.enable = true;
@@ -53,6 +53,8 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
   # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
+
+  rice.security.hardenedKernel = false;
 
   # on supprime les builds plus vieux de 3 jours
   nix.gc.options = "--delete-older-than 3d";
