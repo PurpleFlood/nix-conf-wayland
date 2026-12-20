@@ -29,7 +29,7 @@
 
   # SSH : désactivé par défaut (l'activer manuellement avec systemctl pour
   # les mises à jour à distance depuis le PC fixe).
-  services.openssh.enable = lib.mkForce false;
+  systemd.services.sshd.wantedBy = lib.mkForce [ ];
   # Bluetooth : pas d'usage sur cette machine, identifiant en moins.
   hardware.bluetooth.enable = lib.mkForce false;
 
