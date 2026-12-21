@@ -126,8 +126,8 @@ let
           
           # Sauvegarde le hostname réel et passe sur un hostname générique
           # (le hostname est envoyé dans les requêtes DHCP : identifiant).
-          hostnamectl hostname > /run/anon-hostname-backup
-          hostnamectl hostname "localhost"
+          hostname > /run/anon-hostname-backup
+          hostnamectl hostname --transient "localhost"
           
           systemctl start tor.service
           nft -f ${rules}
@@ -147,7 +147,7 @@ let
           rm -f /run/anon-active
           # Restaure le hostname d'origine
           if [ -f /run/anon-hostname-backup ]; then
-            hostnamectl hostname "$(cat /run/anon-hostname-backup)"
+            hostnamectl hostname --transient "$(cat /run/anon-hostname-backup)"
             rm -f /run/anon-hostname-backup
           fi
           systemctl stop tor.service

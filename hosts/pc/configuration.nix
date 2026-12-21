@@ -101,6 +101,22 @@
     "iptable_nat"
   ];
 
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-id/ata-SanDisk_SD9SB8W128G_194482800554-part1";
+    fsType = "ext4";
+    options = [
+      "defaults"
+      "noatime"
+      "nofail"
+      "x-systemd.device-timeout=10s"
+    ];
+  };
+
+  # Lien ~/data -> /mnt/data (uniquement sur le PC)
+  systemd.tmpfiles.rules = [
+    "L /home/asap/data - - - - /mnt/data"
+  ];
+
   nix.gc.options = "--delete-older-than 7d";
   # Version de la PREMIÈRE installation du PC : ne pas changer.
 

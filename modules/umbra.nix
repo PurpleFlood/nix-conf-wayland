@@ -66,9 +66,9 @@ let
       fi
 
       echo ":: Construction de l'image depuis $flake…"
-      out=$(nix build "$flake#nixosConfigurations.umbra.config.system.build.images.qemu" \
+      out=$(nix build -L "$flake#nixosConfigurations.umbra.config.system.build.image" \
         --no-link --print-out-paths)
-      src=$(find "$out" -name '*.qcow2' -print -quit)
+      src=$(find "$out" -name '*.raw' -print -quit)
       if [ -z "$src" ]; then
         echo "Image introuvable dans $out" >&2
         exit 1
@@ -87,12 +87,13 @@ let
       fi
 
       echo ":: Copie vers $image (taille du disque : $size)…"
-      sudo qemu-img convert -O qcow2 "$src" "$image"
+      sudo qemu-img convert -f raw -O qcow2 "$src" "$image"
       sudo qemu-img resize -q "$image" "$size"
 
       echo ":: Image prête : $image"
       echo "   Première fois : virt-manager → Nouvelle VM → Importer une image disque"
-      echo "   existante, réseau « umbra », vidéo Virtio + 3D, Spice + OpenGL."
+      echo "   existante, micrologiciel UEFI (sans Secure Boot), réseau « umbra »,"
+      echo "   vidéo Virtio + 3D, Spice + OpenGL."
       echo "   Sinon : démarre simplement la VM umbra."
     '';
   };
@@ -128,7 +129,7 @@ in
       }
     ];
 
-    # Réseau libvirt « umbra » : (re)défini à chaque démarrage, puis lancé.
+    # Réseau libvirt « umbra » : défini la première fois, puis lancé.
     systemd.services.libvirt-umbra-network = {
       description = "Réseau libvirt umbra (interface umbra0)";
       after = [ "libvirtd.service" ];
