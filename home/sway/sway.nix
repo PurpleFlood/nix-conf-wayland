@@ -17,6 +17,17 @@ let
   red = "#f07178";
 
   screenshotDir = "${config.home.homeDirectory}/Pictures/Screenshots";
+
+  # Menu d'alimentation (wofi) : Mod+Shift+Échap, ou l'icône 󰐥 de waybar.
+  powerMenu = pkgs.writeShellScriptBin "power-menu" ''
+    choice=$(printf "Verrouiller\nSuspendre\nRedémarrer\nÉteindre" | wofi --show dmenu --prompt "Power")
+    case "$choice" in
+      Verrouiller) swaylock -f ;;
+      Suspendre)   systemctl suspend ;;
+      Redémarrer)  systemctl reboot ;;
+      Éteindre)    systemctl poweroff ;;
+    esac
+  '';
 in
 {
   stylix.targets.sway.enable = false;
@@ -25,7 +36,7 @@ in
   stylix.targets.mako.enable = false;
   stylix.targets.wofi.enable = false;
   stylix.targets.foot.enable = false;
-
+  home.packages = [ powerMenu ];
   wayland.windowManager.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
@@ -97,6 +108,7 @@ in
           "${mod}+Shift+e" = "exec footclient yazi";
           "${mod}+q" = "kill";
           "${mod}+Mod1+l" = "exec swaylock -f";
+          "${mod}+Shift+Escape" = "exec power-menu";
           "${mod}+Shift+c" = "reload";
           "${mod}+b" = "exec pkill -SIGUSR1 waybar";
 

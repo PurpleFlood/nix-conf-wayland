@@ -9,7 +9,7 @@ let
   lock =
     if shell == "classic" then "gtklock -d"
     else if shell == "dms" then "dms ipc call lock lock"
-    else "noctalia-shell ipc call lockScreen lock";
+    else "noctalia msg session lock";
 in
 {
   services.swayidle = {

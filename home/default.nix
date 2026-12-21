@@ -29,6 +29,9 @@
     light = "Papirus-Light";
   };
 
+  # Pas de GNOME : évite à Stylix de télécharger les sources de GNOME Shell
+  stylix.targets.gnome.enable = false;
+
   # Identité git : dans le dépôt privé.
   programs.git = {
     enable = true;

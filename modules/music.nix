@@ -41,6 +41,23 @@ let
     exec ${pkgs.steam-run}/bin/steam-run "$HOME/Soft/bitwig-studio/bitwig-studio" "$@"
   '';
 
+  # JACK via PipeWire, logiciel par logiciel (comme les lancer avec `pw-jack`) :
+  # ils trouvent la bibliothèque JACK de PipeWire sans l'imposer à tout le
+  # système (remplace services.pipewire.jack.enable, déprécié en 26.11).
+  withPipewireJack =
+    pkg:
+    pkgs.symlinkJoin {
+      name = "${pkg.pname or pkg.name}-pipewire-jack";
+      paths = [ pkg ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        for prog in $out/bin/*; do
+          wrapProgram "$prog" --prefix LD_LIBRARY_PATH : ${pkgs.pipewire.jack}/lib
+        done
+      '';
+      inherit (pkg) meta;
+    };
+
   audioDesktopEntry = name: command: {
     inherit name;
     exec = command;
@@ -55,10 +72,10 @@ in
   options.rice.music.enable = lib.mkEnableOption "la musique (DAW, plugins, basse latence)";
 
   config = lib.mkIf config.rice.music.enable {
-    # ─── Son : PipeWire en mode « studio » ─────────────────────────────────
-    # JACK via PipeWire : Reaper, Cardinal et VCV Rack peuvent parler JACK,
-    # tout en gardant le son du bureau (Firefox, Discord…) en même temps.
-    services.pipewire.jack.enable = true;
+    # # ─── Son : PipeWire en mode « studio » ─────────────────────────────────
+    # # JACK via PipeWire : Reaper, Cardinal et VCV Rack peuvent parler JACK,
+    # # tout en gardant le son du bureau (Firefox, Discord…) en même temps.
+    # services.pipewire.jack.enable = true;
 
     # Latence basse : 256 échantillons à 48 kHz ≈ 5 ms.
     # Si ça craque (xruns), monte à 512. Pour enregistrer une guitare, descends à 128.
@@ -99,11 +116,12 @@ in
     ];
     # ─── Logiciels ─────────────────────────────────────────────────────────
     environment.systemPackages = with pkgs; [
-      reaper # le DAW
+      (withPipewireJack reaper) # le DAW
       audacity # édition audio rapide
       vital # synthé wavetable (VST3 / CLAP + appli autonome)
-      vcv-rack # le rack modulaire, en appli autonome
-      cardinal # VCV Rack en PLUGIN (VST3 / CLAP / LV2) pour charger tes patchs dans Reaper
+      (withPipewireJack vcv-rack) # le rack modulaire, en appli autonome
+      (withPipewireJack cardinal) # VCV Rack en PLUGIN (VST3 / CLAP / LV2) pour charger tes patchs dans Reaper
+      pipewire.jack
       airwin2rack # Airwindows Consolidated : ~500 effets dans un seul plugin
       lsp-plugins # EQ, compresseurs, limiteurs… de qualité studio
       qpwgraph # brancher les entrées / sorties audio à la souris

@@ -23,14 +23,22 @@ stdenv.mkDerivation {
   makeFlags = kernelModuleMakeFlags ++ [
     "KVER=${kernel.modDirVersion}"
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    # Installation par kbuild (voir installFlags) : dossier de destination.
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=extra/rtw89"
+    "DEPMOD=true"
   ];
   buildFlags = [ "modules" ];
 
-  installPhase = ''
-    runHook preInstall
-    install -Dm644 -t $out/lib/modules/${kernel.modDirVersion}/extra/rtw89 *.ko
-    runHook postInstall
-  '';
+  # Depuis NixOS 26.11, chaque module hors noyau doit être installé par
+  # « modules_install » du noyau : kbuild le signe et écrit le certificat
+  # *.ko.cer que NixOS attend (une simple copie des .ko ne suffit plus).
+  installFlags = [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)"
+  ];
+  installTargets = [ "modules_install" ];
 
   meta = {
     description = "Drivers rtw89 hors noyau (morrownr), dont rtw89_8852au_git";

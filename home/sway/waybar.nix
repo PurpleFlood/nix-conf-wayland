@@ -2,17 +2,6 @@
 # Cachée par défaut (Mod+b pour afficher/masquer). Module VPN custom.
 { pkgs, ... }:
 
-let
-  powerScript = pkgs.writeShellScript "power-menu" ''
-    choice=$(printf "Verrouiller\nSuspendre\nRedémarrer\nÉteindre" | wofi --show dmenu --prompt "Power")
-    case "$choice" in
-      Verrouiller) swaylock -f ;;
-      Suspendre)   systemctl suspend ;;
-      Redémarrer)  systemctl reboot ;;
-      Éteindre)    systemctl poweroff ;;
-    esac
-  '';
-in
 {
   programs.waybar = {
     enable = true;
@@ -96,7 +85,7 @@ in
 
       "custom/power" = {
         format = "󰐥";
-        on-click = "${powerScript}";
+        on-click = "power-menu";
         tooltip = false;
       };
     };

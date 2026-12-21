@@ -1,6 +1,6 @@
 # THINKPAD T470 : ce qui est propre à cette machine + les modules allumés.
 # Le socle vient de modules/core, le rice du profil niri (modules/profiles/niri + home/).
-{ ... }:
+{ lib, ... }:
 
 {
   imports = [
@@ -20,11 +20,12 @@
     virtualisation.enable = true;
     zen.enable = true;
     searxng.enable = true;
-    i2p.enable = true;
+    # i2p.enable = true;
     tor.enable = true;
     vpn.enable = true;
     activitywatch.enable = true;
     homeNetwork.enable = true;
+    macRandomization = true;
 
     # ── Pentest : toutes les catégories ─────────────────────────────────
     pentest = {
@@ -45,6 +46,10 @@
     };
   };
 
+  # SSH installé mais pas démarré au boot.
+  # Pour l'activer ponctuellement : sudo systemctl start sshd
+  systemd.services.sshd.wantedBy = lib.mkForce [ ];
+
   # ─── Démarrage : Limine (thème et fond appliqués par Stylix) ────────────
   boot.loader.limine = {
     enable = true;
@@ -53,6 +58,8 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
   # boot.tmp.useTmpfs géré par le socle sécurité (modules/core/security.nix)
+
+  rice.security.hardenedKernel = false;
 
   # on supprime les builds plus vieux de 3 jours
   nix.gc.options = "--delete-older-than 3d";

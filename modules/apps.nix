@@ -41,11 +41,10 @@ in
         # Communication
         mumble
         discord
-        pidgin
+        dino
 
         # Bureautique / notes
         onlyoffice-desktopeditors
-        anytype
         obsidian
         keepassxc
         nextcloud-client
@@ -54,16 +53,13 @@ in
         thunderbird
 
         # Création
-        blender
         krita
 
         # Médias
         vlc
         spotify
-        spotify-player
         ffmpeg
         yt-dlp
-        newsboat
         pkgs-unstable.ani-cli # suit les changements des sites
 
         # Twitch
@@ -73,7 +69,6 @@ in
         streamlink
 
         # Fichiers / réseau
-        file-roller
         qbittorrent
         filezilla
 
@@ -82,7 +77,7 @@ in
         electrum
 
         # Compatibilité Windows (Wine en interface graphique)
-        bottles
+        # bottles
       ];
     };
   };

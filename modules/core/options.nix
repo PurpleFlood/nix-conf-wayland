@@ -58,7 +58,18 @@
       example = "us";
       description = "Disposition du clavier (console, écran de connexion, bureau).";
     };
-  };
 
+    macRandomization = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Randomiser l'adresse MAC (Wi-Fi et Ethernet) à chaque connexion.
+        L'adresse MAC est un identifiant matériel unique : sans randomisation,
+        chaque point d'accès (café, bibliothèque, gare…) peut te pister d'une
+        visite à l'autre. Recommandé sur les machines portables utilisées en
+        déplacement (R400, T470).
+      '';
+    };
+  };
   config.console.keyMap = lib.mkDefault config.rice.keyboard;
 }

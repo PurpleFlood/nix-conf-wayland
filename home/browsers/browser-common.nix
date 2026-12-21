@@ -30,7 +30,7 @@ let
         params = [
           {
             name = "channel";
-            value = "26.05";
+            value = "26.11";
           }
           {
             name = "query";
@@ -45,36 +45,41 @@ in
 {
   # ─── Règles (« policies ») ─────────────────────────────────────────────
   policies = {
-    ExtensionSettings = builtins.listToAttrs [
-      (extension "uBlock0@raymondhill.net" "ublock-origin")
-      (extension "keepassxc-browser@keepassxc.org" "keepassxc-browser")
-      (extension "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" "return-youtube-dislikes")
-      (extension "{446900e4-71c2-419f-a6a7-df9c091e268b}" "bitwarden-password-manager")
-    ]
-    // builtins.listToAttrs (
-      if activitywatch then
-        [
-          (
-            let
-              e = extension "{ef87d84c-2127-493f-b952-5b4e744245bc}" "aw-watcher-web";
-            in
-            e
-            // {
-              value = e.value // {
-                private_browsing = false; # rien n'est suivi en navigation privée
-              };
-            }
-          )
-        ]
-      else
-        [ ]
-    );
+    ExtensionSettings =
+      builtins.listToAttrs [
+        (extension "uBlock0@raymondhill.net" "ublock-origin")
+        (extension "keepassxc-browser@keepassxc.org" "keepassxc-browser")
+        (extension "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" "return-youtube-dislikes")
+        (extension "{446900e4-71c2-419f-a6a7-df9c091e268b}" "bitwarden-password-manager")
+      ]
+      // builtins.listToAttrs (
+        if activitywatch then
+          [
+            (
+              let
+                e = extension "{ef87d84c-2127-493f-b952-5b4e744245bc}" "aw-watcher-web";
+              in
+              e
+              // {
+                value = e.value // {
+                  private_browsing = false; # rien n'est suivi en navigation privée
+                };
+              }
+            )
+          ]
+        else
+          [ ]
+      );
 
     # aw-watcher-web : accepte d'office son avertissement « données collectées en
     # local » (sinon il reste inactif jusqu'à un clic dans ses réglages).
-    "3rdparty".Extensions = if activitywatch then {
-      "{ef87d84c-2127-493f-b952-5b4e744245bc}".consentOfflineDataCollection = true;
-    } else { };
+    "3rdparty".Extensions =
+      if activitywatch then
+        {
+          "{ef87d84c-2127-493f-b952-5b4e744245bc}".consentOfflineDataCollection = true;
+        }
+      else
+        { };
 
     DisableTelemetry = true;
     DisableFirefoxStudies = true;

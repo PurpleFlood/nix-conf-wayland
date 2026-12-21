@@ -9,6 +9,8 @@
 
 let
   inherit (config.rice) admin user;
+
+  macRandom = config.rice.macRandomization;
 in
 {
   # ─── Nix ───────────────────────────────────────────────────────────────
@@ -68,17 +70,25 @@ in
   networking.networkmanager = {
     enable = true;
     wifi.backend = "iwd";
-  };
-
-  # Chaque machine s'annonce sur le réseau local : ssh <admin>@<machine>.local
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true; # le système sait résoudre les noms en .local
-    publish = {
-      enable = true;
-      addresses = true;
+    # Randomisation d'adresse MAC (portables en déplacement : R400, T470).
+    wifi.macAddress = lib.mkIf macRandom "random";
+    ethernet.macAddress = lib.mkIf macRandom "random";
+    settings = lib.mkIf macRandom {
+      # Chaque boot génère un nouvel identifiant de connexion : empêche le
+      # réseau de corréler les visites d'un jour à l'autre.
+      "connection"."connection.stable-id" = "\${CONNECTION}/\${BOOT}";
     };
   };
+
+  # # Chaque machine s'annonce sur le réseau local : ssh <admin>@<machine>.local
+  # services.avahi = {
+  #   enable = true;
+  #   nssmdns4 = true; # le système sait résoudre les noms en .local
+  #   settings.publish = {
+  #     disable-publishing = false;
+  #     publish-addresses = true;
+  #   };
+  # };
 
   # Accès SSH entre tes machines (dépannage, rebuilds à distance).
   services.openssh = {
