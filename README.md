@@ -94,6 +94,57 @@ rice = {
 };
 ```
 
+## Umbra: using only the VM
+
+`umbra` is a self-contained OSINT/pentest workstation (niri + Noctalia, Tor Browser,
+full OSINT and pentest tool sets, on-demand system-wide Tor). You can build and run it
+on any x86_64 Linux machine without using the rest of this config.
+
+**Requirements**: Nix with flakes enabled, KVM, libvirt and virt-manager, ~20 GB of free space.
+
+**1. Build the disk image**
+
+```sh
+git clone -b nixos-26.11 https://github.com/PurpleFlood/nix-conf-wayland
+cd nix-conf-wayland
+nix build .#nixosConfigurations.umbra.config.system.build.image \
+  --override-input private path:./private-example
+```
+
+The keyboard layout is French by default: change `rice.keyboard` in
+`hosts/umbra/configuration.nix` before building if needed.
+
+**2. Convert it to qcow2**
+
+```sh
+sudo qemu-img convert -f raw -O qcow2 result/umbra*.raw /var/lib/libvirt/images/umbra.qcow2
+sudo qemu-img resize /var/lib/libvirt/images/umbra.qcow2 64G
+```
+
+The root partition grows to fill the disk on first boot.
+
+**3. Import it in virt-manager**
+
+New VM → *Import existing disk image* → select `umbra.qcow2`, OS *NixOS* (or *Generic Linux*), then
+*Customize configuration before install*:
+
+- Firmware: **UEFI without Secure Boot** (`OVMF_CODE.fd`, not `.secboot`)
+- Video: **Virtio** with 3D acceleration, Display: **Spice** with OpenGL
+- Network: any NAT network (`default` works)
+
+**4. Use it**
+
+- The VM logs straight into the desktop. User `user`, password `nixos` (for `sudo` and the lock screen).
+- `sudo anon start` routes all traffic through Tor (nftables kill switch), `anon status` shows the exit IP, `sudo anon stop` reverts.
+- No SSH, no Avahi, no Bluetooth, no shared folders with the host.
+
+**Updating**: Umbra is an appliance image, not a regular install. Rebuild the image and
+replace the qcow2 (the VM starts fresh; keep anything important outside it).
+
+**On a NixOS host using this flake**, `rice.umbra.enable = true;` adds an isolated libvirt
+network (`umbra0`, 10.66.0.0/24, LAN access blocked) and an `umbra-image` command that
+builds and installs the image in one step.
+
 ## Building without the private repository
 
 ```sh
